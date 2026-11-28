@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fight Club — Weekly eFootball Tournament</title>
+  <meta name="description" content="Fight Club: a weekly 8-player eFootball tournament every Saturday at 4 PM IST. ₹50 entry, lobby format, cash prizes paid by UPI, livestreamed on YouTube.">
+  <meta name="theme-color" content="#082419">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;700&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><span><span class="brand-name">Fight Club</span><span class="brand-sub">eFootball Tournaments</span></span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="rules.html">Rules</a></li>
+          <li><a href="refund.html">Refunds</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero stripes">
+      <div class="wrap">
+        <span class="kicker">Every Saturday · 4:00 PM IST</span>
+        <h1>8 players.<br>2 lobbies.<br><span class="hl">1 champion.</span></h1>
+        <p class="lead">A weekly online eFootball tournament with a fast lobby format, livestreamed matches and cash prizes paid by UPI right after the grand final.</p>
+
+        <div class="scoreboard">
+          <div><div class="v">₹50</div><div class="k">Entry fee</div></div>
+          <div><div class="v">8</div><div class="k">Players</div></div>
+          <div><div class="v">3250</div><div class="k">Max team strength</div></div>
+          <div><div class="v">1:40</div><div class="k">Hours total</div></div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" data-register href="#">Registration opening soon</a>
+          <a class="btn btn-ghost" href="rules.html">Read the rules</a>
+        </div>
+        <p class="countdown" id="countdown" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <section id="how-to-enter">
+      <div class="wrap">
+        <h2>How to enter</h2>
+        <p class="section-intro">Registration and payment happen in one step. Your place is confirmed only after your payment succeeds.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step">01</div>
+            <h3>Register &amp; pay</h3>
+            <p>Enter your name, email, phone number and eFootball ID, agree to the rules and pay ₹50 by UPI through secure Razorpay checkout.</p>
+          </div>
+          <div class="card">
+            <div class="step">02</div>
+            <h3>Get your fixture</h3>
+            <p>When your payment succeeds you get a confirmation email with your lobby, your match time and the full tournament structure.</p>
+          </div>
+          <div class="card">
+            <div class="step">03</div>
+            <h3>Check in &amp; play</h3>
+            <p>Check in from <strong>3:40 PM</strong> on Saturday. Final cut-off is <strong>3:55 PM</strong>. Kick-off at <strong>4:00 PM</strong> sharp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="format" class="alt">
+      <div class="wrap">
+        <h2>The format</h2>
+        <p class="section-intro">Players are placed into two lobbies of four in the order they pay: the first four in Lobby 1, the next four in Lobby 2. Each lobby plays two matches at the same time, the winners meet in the lobby final, and the two lobby winners play the grand final.</p>
+
+        <div class="bracket" aria-label="Tournament bracket">
+          <div class="col">
+            <div class="col-title">Lobby matches</div>
+            <div class="match"><div class="label">Lobby 1 · Match A</div><div class="players">Player 1 vs Player 2</div></div>
+            <div class="match"><div class="label">Lobby 1 · Match B</div><div class="players">Player 3 vs Player 4</div></div>
+            <div class="match"><div class="label">Lobby 2 · Match A</div><div class="players">Player 5 vs Player 6</div></div>
+            <div class="match"><div class="label">Lobby 2 · Match B</div><div class="players">Player 7 vs Player 8</div></div>
+          </div>
+          <div class="col">
+            <div class="col-title">Lobby finals</div>
+            <div class="match final"><div class="label">Lobby 1 final</div><div class="players">Winner 1A vs Winner 1B</div></div>
+            <div class="match final"><div class="label">Lobby 2 final</div><div class="players">Winner 2A vs Winner 2B</div></div>
+          </div>
+          <div class="col">
+            <div class="col-title">Grand final</div>
+            <div class="match grand"><div class="label">Champion decided</div><div class="players">Lobby 1 vs Lobby 2 winner</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="wrap">
+        <h2>Matchday schedule</h2>
+        <p class="section-intro">All times are Indian Standard Time. Every player checks in before the cut-off, including Lobby 2 players.</p>
+        <div class="fixtures">
+          <div class="fixture"><div class="t">3:40 PM</div><div class="e">Check-in opens</div></div>
+          <div class="fixture cutoff"><div class="t">3:55 PM</div><div class="e">Final cut-off<small>Not checked in = forfeit. No refund.</small></div></div>
+          <div class="fixture"><div class="t">4:00 – 4:20</div><div class="e">Lobby 1 matches<small>Two matches at once</small></div></div>
+          <div class="fixture"><div class="t">4:20 – 4:40</div><div class="e">Lobby 1 final</div></div>
+          <div class="fixture"><div class="t">4:40 – 5:00</div><div class="e">Lobby 2 matches<small>Two matches at once</small></div></div>
+          <div class="fixture"><div class="t">5:00 – 5:20</div><div class="e">Lobby 2 final</div></div>
+          <div class="fixture"><div class="t">5:20 – 5:40</div><div class="e">Grand final</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prizes" class="alt">
+      <div class="wrap">
+        <h2>Prizes &amp; fair play</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cash prizes</h3>
+            <ul>
+              <li>Prizes for the <strong>winner</strong> and the <strong>runner-up</strong>. The winner always gets more than the runner-up.</li>
+              <li>Exact amounts are revealed live on the stream.</li>
+              <li>Paid by UPI immediately after the grand final.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Team rules</h3>
+            <ul>
+              <li>Team strength must be <strong>3250 or lower</strong> before every match.</li>
+              <li><strong>No 0 GP tricks:</strong> no adding base players to your game plan to lower your team strength.</li>
+              <li>Breaking either rule means disqualification without refund.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice"><strong>The entry fee is non-refundable.</strong> It is refunded only if the tournament is cancelled or something goes wrong on our side. See the <a href="refund.html">Refund &amp; Cancellation Policy</a>.</p>
+        <p class="small-note">Matches are livestreamed on YouTube and recorded; highlights may be posted as YouTube Shorts and Instagram Reels. Full details on the <a href="rules.html">Rules page</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.svg" alt="" width="44" height="44">
+          <div>
+            <strong>Fight Club</strong><br>
+            Rishra, Hooghly, West Bengal, India<br>
+            <a href="mailto:fc.Fight.Club.eFootball@gmail.com">fc.Fight.Club.eFootball@gmail.com</a>
+          </div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="rules.html">Tournament Rules</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="refund.html">Refund &amp; Cancellation</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <p class="disclaimer">© <span data-year></span> Fight Club. An independent community tournament, not affiliated with, sponsored or endorsed by KONAMI. eFootball™ is a trademark of KONAMI Digital Entertainment.</p>
+    </div>
+  </footer>
+  <script src="assets/main.js"></script>
+</body>
+</html>
