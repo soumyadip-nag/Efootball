@@ -2,7 +2,7 @@
 
 // ---- Config: edit here when registration opens ----
 const CONFIG = {
-  // Paste the Razorpay Payment Page URL here once it exists, e.g. "https://pages.razorpay.com/fightclub".
+  // Paste the Google Form link here once setup() has created it, e.g. "https://forms.gle/xxxx".
   // While empty, every Register button shows "Registration opening soon".
   registrationUrl: "",
 };
@@ -33,6 +33,7 @@ document.querySelectorAll("[data-register]").forEach((btn) => {
   if (CONFIG.registrationUrl) {
     btn.href = CONFIG.registrationUrl;
     btn.textContent = "Register · ₹50";
+    btn.target = "_blank";
     btn.removeAttribute("aria-disabled");
     btn.rel = "noopener";
   } else {

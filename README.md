@@ -4,9 +4,9 @@ Website for Fight Club, a weekly 8-player eFootball tournament (every Saturday, 
 
 ## Phase 1 setup
 
-- **`site/`** — static website (no build step): home, rules, terms, refund, privacy and contact pages. These pages are also what Razorpay reviews before activating the account.
-- **Registration & payment** — a Razorpay Payment Page (form + payment in one, fixed ₹50). When it exists, paste its URL into `registrationUrl` in [`site/assets/main.js`](site/assets/main.js) and every Register button goes live.
-- **Coming next** — a Google Apps Script that picks up successful payments, records players in a Google Sheet, assigns lobbies and sends the confirmation and fixture emails from fc.Fight.Club.eFootball@gmail.com.
+- **`site/`**: static website with no build step. It has the home, rules, terms, refund, privacy and contact pages.
+- **`apps-script/`**: registration. A Google Form with a ₹50 UPI QR code, linked to a Google Sheet. An entry counts only after an organiser marks the payment **Verified**. The script then assigns the lobby and sends the confirmation and all-teams emails. See [`apps-script/README.md`](apps-script/README.md).
+- Once the form exists, paste its link into `registrationUrl` in [`site/assets/main.js`](site/assets/main.js) and every Register button goes live.
 
 ## Preview locally
 
