@@ -18,8 +18,9 @@
 
 // ===================== CONFIG — edit before running setup() =====================
 const CONFIG = {
-  UPI_ID: 'REPLACE_ME@upi',          // UPI ID that receives the entry fee
-  PAYEE_NAME: 'Fight Club',          // name shown in the UPI app when paying
+  UPI_ID: 'soumyadipnag56@okaxis',  // UPI ID that receives the entry fee
+  PAYEE_NAME: 'Fight Club',          // sent in the QR; most UPI apps show the bank-registered name instead
+  PAYEE_SHOWN_AS: 'Soumyadip Nag',   // the name players will actually see in their UPI app (organiser)
   ENTRY_FEE: 50,                     // rupees
   MAX_PLAYERS: 8,
   ORGANISER_PHONE: '+91 78905 37644',
@@ -90,7 +91,8 @@ function setup() {
     .setTitle('Step 1 — Pay ₹' + CONFIG.ENTRY_FEE + ' by UPI')
     .setHelpText('Scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM…). The amount ₹' +
       CONFIG.ENTRY_FEE + ' is filled in automatically. Pay exactly ₹' + CONFIG.ENTRY_FEE + '.\n\n' +
-      'Can\'t scan? Pay ₹' + CONFIG.ENTRY_FEE + ' to UPI ID: ' + CONFIG.UPI_ID + ' (' + CONFIG.PAYEE_NAME + ').\n\n' +
+      'The payment goes to organiser ' + CONFIG.PAYEE_SHOWN_AS + ' — that is the name your UPI app will show.\n\n' +
+      'Can\'t scan? Pay ₹' + CONFIG.ENTRY_FEE + ' to UPI ID: ' + CONFIG.UPI_ID + ' (' + CONFIG.PAYEE_SHOWN_AS + ').\n\n' +
       'After paying, copy the UPI transaction ID (UTR / reference number) from your UPI app — you need it below.');
   try {
     form.addImageItem()
@@ -525,7 +527,7 @@ function formDescription_() {
   return [
     'Weekly 8-player eFootball tournament — every Saturday, 4:00 PM IST.',
     '',
-    'ENTRY FEE: ₹' + CONFIG.ENTRY_FEE + ' per player, paid by UPI (QR code below).',
+    'ENTRY FEE: ₹' + CONFIG.ENTRY_FEE + ' per player, paid by UPI (QR code below). Payments go to organiser ' + CONFIG.PAYEE_SHOWN_AS + ' (' + CONFIG.UPI_ID + ').',
     'Your entry counts ONLY after your payment is verified by an organiser. You will then receive a confirmation email with your lobby, match time and the tournament structure. No payment = no entry.',
     '',
     'FORMAT: 8 players, two lobbies of four (places given in order of verified payment). Two matches per lobby at the same time → lobby final → grand final between the lobby winners.',
