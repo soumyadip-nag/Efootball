@@ -507,7 +507,8 @@ function tournamentDateLabel_() {
 }
 
 function upiLink_() {
-  return 'upi://pay?pa=' + encodeURIComponent(CONFIG.UPI_ID) +
+  // UPI IDs only contain letters, digits, . - _ and @ — keep "@" literal, some UPI apps don't decode %40
+  return 'upi://pay?pa=' + CONFIG.UPI_ID.trim() +
     '&pn=' + encodeURIComponent(CONFIG.PAYEE_NAME) +
     '&am=' + CONFIG.ENTRY_FEE.toFixed(2) +
     '&cu=INR&tn=' + encodeURIComponent('Fight Club entry');
