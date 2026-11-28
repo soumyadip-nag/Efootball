@@ -3,7 +3,9 @@
  *
  * What it does
  *  1. setup() builds the registration Google Form (rules, a UPI QR code with ₹50 preset,
- *     player fields, UTR field) and a linked Google Sheet, and installs the triggers.
+ *     player fields, UTR field), links it to THIS Google Sheet, and installs the triggers.
+ *     The script must be attached to the Sheet (Extensions → Apps Script) so the
+ *     "Fight Club" menu can appear — Google doesn't allow menus from standalone scripts.
  *  2. Each form submission lands in the Sheet with Status = "Pending" (duplicates are flagged).
  *  3. An organiser checks the UTR in the UPI app and sets Status to "Verified".
  *     Only then is a place assigned and the confirmation email sent (lobby, match time,
@@ -65,14 +67,17 @@ const SCHEDULE = [
 
 // ------------------------------------------------------------------ setup
 
-/** Run once. Creates the form + sheet, stores their IDs and installs triggers. */
+/** Run once (from the Sheet's Fight Club menu, or the editor). Creates the form, links it to this Sheet, installs triggers. */
 function setup() {
   if (CONFIG.UPI_ID.indexOf('REPLACE_ME') === 0) {
     throw new Error('Set CONFIG.UPI_ID at the top of the script before running setup().');
   }
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('This script must be attached to a Google Sheet (open the Sheet → Extensions → Apps Script).');
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('FORM_ID')) {
-    throw new Error('Setup already ran. Form: ' + FormApp.openById(props.getProperty('FORM_ID')).getPublishedUrl());
+    showSetupResult_('Setup already ran.', FormApp.openById(props.getProperty('FORM_ID')), ss);
+    return;
   }
 
   const form = FormApp.create('Fight Club — Saturday eFootball Tournament Registration');
@@ -132,32 +137,44 @@ function setup() {
       'no 0 GP tricks, check-in by 3:55 PM, and the entry fee is non-refundable unless the tournament is ' +
       'cancelled or there is a problem on the organisers\' side.']);
 
-  // Linked sheet
-  const ss = SpreadsheetApp.create('Fight Club — Registrations');
+  // Link responses to this Sheet
   form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
   SpreadsheetApp.flush();
 
   props.setProperties({ FORM_ID: form.getId(), SHEET_ID: ss.getId() });
 
-  // Triggers: on form submit + on edit (installable, so it can send email)
+  // Installable triggers (simple triggers can't send email). The menu uses the simple onOpen() below.
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onFormSubmitHandler').forSpreadsheet(ss).onFormSubmit().create();
   ScriptApp.newTrigger('onEditHandler').forSpreadsheet(ss).onEdit().create();
-  ScriptApp.newTrigger('onOpenHandler').forSpreadsheet(ss).onOpen().create();
 
   // Add the extra columns once the response sheet exists
   Utilities.sleep(2000);
   ensureExtraColumns_();
 
-  Logger.log('Form (share this): ' + form.getPublishedUrl());
-  Logger.log('Short link: ' + form.shortenFormUrl(form.getPublishedUrl()));
-  Logger.log('Form editor: ' + form.getEditUrl());
-  Logger.log('Sheet: ' + ss.getUrl());
+  showSetupResult_('Setup complete!', form, ss);
+}
+
+function showSetupResult_(title, form, ss) {
+  const url = form.getPublishedUrl();
+  let short = url;
+  try { short = form.shortenFormUrl(url); } catch (e) { /* keep long URL */ }
+  const msg = 'Registration form (share this): ' + short + '\n\nForm editor: ' + form.getEditUrl() + '\n\nResponses: this Sheet (' + ss.getUrl() + ')' +
+    '\n\nReload this Sheet to see the full Fight Club menu.';
+  Logger.log(title + '\n' + msg);
+  try { SpreadsheetApp.getUi().alert(title, msg, SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) { /* run from editor: see the log */ }
 }
 
 // ------------------------------------------------------------------ triggers
 
-function onOpenHandler() {
-  SpreadsheetApp.getUi().createMenu('Fight Club')
+/** Simple trigger: adds the Fight Club menu whenever the Sheet is opened. */
+function onOpen() {
+  const menu = SpreadsheetApp.getUi().createMenu('Fight Club');
+  if (!PropertiesService.getScriptProperties().getProperty('FORM_ID')) {
+    menu.addItem('Set up registration form', 'setup').addToUi();
+    return;
+  }
+  menu
     .addItem('Send all-teams email now', 'menuSendAllTeams')
     .addItem('Resend confirmation to selected row', 'menuResendConfirmation')
     .addSeparator()

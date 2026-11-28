@@ -12,21 +12,32 @@
 
 **An entry counts only when it is Verified.** Setting a row to **Rejected** emails the player that the payment couldn't be found. Verifying a 9th player marks them **Full - refund needed** and tells them a refund is coming; you send the refund yourself from the UPI app.
 
-## One-time setup (about 10 minutes)
+## One-time setup
 
-1. Sign in to Google as **fc.Fight.Club.eFootball@gmail.com**. Emails are sent from whichever account runs the script.
-2. Go to <https://script.google.com>, click **New project** and name it "Fight Club registration".
-3. Delete the starter code, paste in all of `Code.gs` and save.
-4. At the top, set `UPI_ID` (and `PAYEE_NAME` if needed). Optionally set `WEBSITE_URL` once the site is live.
-5. In the function dropdown pick **`setup`** and click **Run**. Google asks for permissions: choose the account, then **Advanced → Go to Fight Club registration (unsafe) → Allow**. The "unsafe" warning appears because this is your own unpublished script.
-6. Open **View → Logs** (Execution log). It shows:
-   - the **form link** and a **short link**: share these and paste one into `registrationUrl` in `site/assets/main.js`
-   - the **form editor link**
-   - the **Google Sheet link**: bookmark it; this is where you verify payments
-7. Open the Sheet once and reload it. A **Fight Club** menu appears.
-8. **Test it:** submit the form yourself with a real ₹50 payment, set the row to Verified, and check the email arrives. Then use **Fight Club → Start new week** to clear the test.
+The script must be **attached to the registrations Google Sheet**. Google only lets a script attached to a Sheet add the Fight Club menu.
 
-If the QR image is missing from the form, the QR service couldn't be reached. Run `upiLink_` from the editor, make a QR code of that link, and add it to the form with **Add image**.
+**Option A: automatic (clasp).** Claude creates the Sheet and uploads the script. You only:
+1. Turn on the Apps Script API at <https://script.google.com/home/usersettings> while signed in as **fc.Fight.Club.eFootball@gmail.com**.
+2. Sign in when `clasp login` opens the browser.
+3. Open the new "Fight Club — Registrations" Sheet and choose **Fight Club → Set up registration form**. Then click **Continue → choose the account → Advanced → Go to … (unsafe) → Allow**, and run the menu item again if it asks.
+
+**Option B: by hand**
+1. Sign in to Google as **fc.Fight.Club.eFootball@gmail.com** and create a new Google Sheet named "Fight Club — Registrations".
+2. Choose **Extensions → Apps Script**, delete the starter code, paste all of `Code.gs` and save.
+3. Optional: in **Project Settings**, tick "Show appsscript.json" and paste in `appsscript.json`.
+4. Reload the Sheet and choose **Fight Club → Set up registration form**, then allow the permissions.
+
+Either way, a pop-up then shows:
+- the **form link** to share: paste it into `registrationUrl` in `site/assets/main.js`
+- the **form editor link**
+
+Reload the Sheet to see the full Fight Club menu.
+
+Then **test it:** submit the form yourself with a real ₹50 payment, set the row to Verified, and check the email arrives. Clear the test with **Fight Club → Start new week**.
+
+If the QR image is missing from the form, the QR service couldn't be reached. Make a QR code for `upi://pay?pa=<UPI ID>&pn=Fight%20Club&am=50.00&cu=INR` and add it to the form with **Add image**.
+
+The "unsafe" warning appears because this is your own unpublished script.
 
 ## Every week
 
