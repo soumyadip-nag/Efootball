@@ -11,10 +11,21 @@ const CONFIG = {
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.getElementById("site-nav");
 if (toggle && nav) {
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  const setOpen = (open) => {
+    nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Close" : "Menu";
+  };
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  // Close after choosing a link, on Escape, on tapping outside, or when the screen grows to desktop width
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); toggle.focus(); }
   });
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
 }
 
 // Register buttons

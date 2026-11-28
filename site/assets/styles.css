@@ -224,3 +224,89 @@ h2 .num { color: var(--accent); margin-right: .4rem; }
 .footer-links a { color: var(--muted); }
 .footer-links a:hover { color: var(--chalk); }
 .disclaimer { margin: 1.75rem 0 0; font-size: .78rem; opacity: .8; }
+
+/* =====================================================================
+   Responsive refinements (phones, small tablets, landscape, notches)
+   ===================================================================== */
+
+/* Respect iPhone notch / home-bar safe areas */
+.site-header .wrap, .site-footer .wrap {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.site-footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+
+/* Centre circle scales with the screen instead of a fixed 420px */
+.hero::after { width: min(420px, 85vw); height: min(420px, 85vw); }
+
+/* Card grid: 2 columns on small tablets so cards aren't squeezed */
+@media (min-width: 761px) and (max-width: 960px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Bracket: lobby matches side-by-side on large phones / small tablets */
+@media (min-width: 520px) and (max-width: 760px) {
+  .bracket .col:first-child { grid-template-columns: 1fr 1fr; }
+  .bracket .col:first-child .col-title,
+  .bracket .col:nth-child(2) .col-title { grid-column: 1 / -1; }
+  .bracket .col:nth-child(2) { grid-template-columns: 1fr 1fr; }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  .wrap { width: min(100% - 2rem, var(--max)); }
+  .hero { padding: 2.5rem 0 2.25rem; }
+  .hero h1 { margin: .9rem 0 .75rem; }
+  .lead { font-size: 1.02rem; margin-bottom: 1.5rem; }
+  .scoreboard { margin-bottom: 1.5rem; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .btn { width: 100%; }
+  .countdown { display: flex; width: 100%; }
+  section { padding: 2.75rem 0; }
+  .section-intro { margin-bottom: 1.5rem; }
+  .card { padding: 1.15rem; }
+  .step { font-size: 2.2rem; }
+  .doc-page { padding: 1rem 0 2rem; }
+  .doc-page .wrap { width: calc(100% - 1rem); }
+  .paper { padding: 1.5rem 1.15rem; }
+  .paper h2 { margin-top: 1.8rem; }
+  .footer-links { grid-template-columns: 1fr 1fr; gap: .6rem 1rem; }
+}
+
+/* Very small phones (320–359px) */
+@media (max-width: 359px) {
+  .brand-sub { display: none; }
+  .brand-name { font-size: 1.2rem; }
+  .btn { font-size: 1rem; padding-inline: 1rem; }
+  .scoreboard > div { padding: .8rem .5rem; }
+  .scoreboard .k { font-size: .62rem; letter-spacing: .1em; }
+  .fixture { grid-template-columns: 6.6rem 1fr; }
+  .fixture .t, .fixture .e { padding: .75rem .7rem; }
+  .footer-links { grid-template-columns: 1fr; }
+}
+
+/* Phones in landscape: shorter hero, non-sticky header to save height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-header { position: static; }
+  .hero { padding: 2rem 0; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3rem); }
+}
+
+/* Mobile menu: bigger tap targets, show it as an overlay panel */
+@media (max-width: 760px) {
+  .site-nav { box-shadow: 0 12px 24px rgba(0, 0, 0, .35); }
+  .site-nav a { min-height: 48px; display: flex; align-items: center; }
+  .nav-toggle { min-height: 42px; }
+}
+
+/* Reduce motion for users who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn-primary:active { transform: none; }
+}
+
+/* Long email address must be allowed to wrap on narrow screens */
+.footer-brand { min-width: 0; }
+.footer-brand > div { min-width: 0; }
+.site-footer a[href^="mailto:"], .paper a[href^="mailto:"] { overflow-wrap: anywhere; }
