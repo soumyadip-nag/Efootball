@@ -162,7 +162,36 @@ function showSetupResult_(title, form, ss) {
   const msg = 'Registration form (share this): ' + short + '\n\nForm editor: ' + form.getEditUrl() + '\n\nResponses: this Sheet (' + ss.getUrl() + ')' +
     '\n\nReload this Sheet to see the full Fight Club menu.';
   Logger.log(title + '\n' + msg);
+  writeLinksTab_(ss, short, url, form.getEditUrl());
   try { SpreadsheetApp.getUi().alert(title, msg, SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) { /* run from editor: see the log */ }
+}
+
+/** Keep the links in a "Links" tab so they're never lost. */
+function writeLinksTab_(ss, short, url, editUrl) {
+  const sh = ss.getSheetByName('Links') || ss.insertSheet('Links');
+  sh.clear();
+  sh.getRange(1, 1, 5, 2).setValues([
+    ['Registration form (share this)', short],
+    ['Registration form (full link)', url],
+    ['Form editor (organisers only)', editUrl],
+    ['UPI ID receiving payments', CONFIG.UPI_ID],
+    ['UPI payment link in the QR', upiLink_()],
+  ]);
+  sh.getRange(1, 1, 5, 1).setFontWeight('bold');
+  sh.autoResizeColumns(1, 2);
+}
+
+/** Menu: show the form link again (and repair anything setup didn't finish). */
+function menuShowLinks() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('FORM_ID')) { setup(); return; }
+  const form = form_();
+  try { ensureExtraColumns_(); } catch (e) { Logger.log('ensureExtraColumns_: ' + e); }
+  const names = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  if (names.indexOf('onFormSubmitHandler') === -1) ScriptApp.newTrigger('onFormSubmitHandler').forSpreadsheet(ss).onFormSubmit().create();
+  if (names.indexOf('onEditHandler') === -1) ScriptApp.newTrigger('onEditHandler').forSpreadsheet(ss).onEdit().create();
+  showSetupResult_('Fight Club registration links', form, ss);
 }
 
 // ------------------------------------------------------------------ triggers
@@ -175,6 +204,8 @@ function onOpen() {
     return;
   }
   menu
+    .addItem('Show form link', 'menuShowLinks')
+    .addSeparator()
     .addItem('Send all-teams email now', 'menuSendAllTeams')
     .addItem('Resend confirmation to selected row', 'menuResendConfirmation')
     .addSeparator()
