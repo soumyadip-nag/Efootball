@@ -96,7 +96,7 @@ p, li { text-wrap: pretty; }
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 1rem; }
 .brand { display: flex; align-items: center; gap: .65rem; min-width: 0; color: var(--chalk); text-decoration: none; }
-.brand img { width: clamp(34px, 30px + 1vw, 42px); height: auto; flex: none; }
+.brand img { width: clamp(32px, 28px + 1vw, 40px); height: auto; flex: none; }
 .brand-name { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
 .brand-sub { display: block; font-size: clamp(.6rem, .55rem + .2vw, .7rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -284,7 +284,7 @@ h2 { font-size: var(--fs-h2); margin: 0 0 .5rem; }
 .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2rem; }
 .footer-brand { display: flex; gap: .75rem; align-items: flex-start; min-width: 0; flex: 1 1 16rem; }
 .footer-brand > div { min-width: 0; }
-.footer-brand img { width: 44px; height: 44px; flex: none; }
+.footer-brand img { width: 44px; height: auto; flex: none; }
 .footer-brand strong { font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--chalk); font-size: 1.1rem; }
 .footer-links {
   list-style: none; margin: 0; padding: 0; flex: 1 1 16rem; max-width: 26rem; min-width: 0;
