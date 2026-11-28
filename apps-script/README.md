@@ -35,7 +35,7 @@ Reload the Sheet to see the full Fight Club menu.
 
 Then **test it:** submit the form yourself with a real ₹50 payment, set the row to Verified, and check the email arrives. Clear the test with **Fight Club → Start new week**.
 
-If the QR image is missing from the form, the QR service couldn't be reached. Make a QR code for `upi://pay?pa=<UPI ID>&pn=Fight%20Club&am=50.00&cu=INR` and add it to the form with **Add image**.
+The QR code is built into the script (`apps-script/upi-qr.png`, scan-tested). If the form ever shows a broken QR, use **Fight Club → Refresh QR code in form**. If the UPI ID or fee changes, the QR must be regenerated.
 
 The "unsafe" warning appears because this is your own unpublished script.
 

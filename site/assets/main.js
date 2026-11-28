@@ -4,7 +4,7 @@
 const CONFIG = {
   // Paste the Google Form link here once setup() has created it, e.g. "https://forms.gle/xxxx".
   // While empty, every Register button shows "Registration opening soon".
-  registrationUrl: "",
+  registrationUrl: "https://forms.gle/phh9iAbvcWDDPFNa7",
 };
 
 // Mobile navigation toggle
