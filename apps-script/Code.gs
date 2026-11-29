@@ -22,7 +22,7 @@
 const CONFIG = {
   UPI_ID: 'soumyadipnag56@okaxis',  // UPI ID that receives the entry fee
   PAYEE_NAME: 'Fight Club',          // sent in the QR; most UPI apps show the bank-registered name instead
-  PAYEE_SHOWN_AS: 'Soumyadip Nag',   // the name players will actually see in their UPI app (organiser)
+  PAYEE_LABEL: 'the Fight Club admin', // how the form refers to the person receiving payments (no personal names)
   ENTRY_FEE: 50,                     // rupees
   MAX_PLAYERS: 8,
   ORGANISER_PHONE: '+91 78905 37644',
@@ -94,11 +94,7 @@ function setup() {
   // Step 1 — payment
   form.addSectionHeaderItem()
     .setTitle('Step 1 — Pay ₹' + CONFIG.ENTRY_FEE + ' by UPI')
-    .setHelpText('Scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM…). The amount ₹' +
-      CONFIG.ENTRY_FEE + ' is filled in automatically. Pay exactly ₹' + CONFIG.ENTRY_FEE + '.\n\n' +
-      'The payment goes to organiser ' + CONFIG.PAYEE_SHOWN_AS + ' — that is the name your UPI app will show.\n\n' +
-      'Can\'t scan? Pay ₹' + CONFIG.ENTRY_FEE + ' to UPI ID: ' + CONFIG.UPI_ID + ' (' + CONFIG.PAYEE_SHOWN_AS + ').\n\n' +
-      'After paying, copy the UPI transaction ID (UTR / reference number) from your UPI app — you need it below.');
+    .setHelpText(step1Help_());
   try {
     form.addImageItem()
       .setTitle('Scan to pay ₹' + CONFIG.ENTRY_FEE)
@@ -206,6 +202,7 @@ function onOpen() {
   menu
     .addItem('Show form link', 'menuShowLinks')
     .addItem('Refresh QR code in form', 'menuRefreshQr')
+    .addItem('Update form text (rules, prizes, payment)', 'menuUpdateFormText')
     .addSeparator()
     .addItem('Send all-teams email now', 'menuSendAllTeams')
     .addItem('Resend confirmation to selected row', 'menuResendConfirmation')
@@ -334,7 +331,7 @@ function sendConfirmationEmail_(rec, place, lobby, time) {
       '<li><b>No 0 GP tricks</b> — no adding base players to your game plan to lower team strength.</li>' +
       '<li>Not checked in by 3:55 PM = forfeit (walkover to your opponent), no refund.</li>' +
       '<li>Entry fee is non-refundable unless the tournament is cancelled or there is a problem on our side.</li>' +
-      '<li>Winner and runner-up receive cash prizes by UPI right after the grand final; amounts are revealed on the livestream.</li>' +
+      '<li>The <b>winner gets a grand cash prize</b> and the <b>runner-up gets a compensatory cash prize</b>, paid by UPI right after the grand final. Amounts are revealed on the livestream.</li>' +
       '</ul>' +
       '<p>You will get a second email with all players once every place is filled. Match settings are shared in the ' +
       'player WhatsApp group.</p>');
@@ -593,18 +590,36 @@ function esc_(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+function step1Help_() {
+  return 'Scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM…). The amount ₹' +
+    CONFIG.ENTRY_FEE + ' is filled in automatically. Pay exactly ₹' + CONFIG.ENTRY_FEE + '.\n\n' +
+    'The payment goes to ' + CONFIG.PAYEE_LABEL + '\'s UPI account. Your UPI app may show the admin\'s registered bank name — that is expected.\n\n' +
+    'Can\'t scan? Pay ₹' + CONFIG.ENTRY_FEE + ' to UPI ID: ' + CONFIG.UPI_ID + '\n\n' +
+    'After paying, copy the UPI transaction ID (UTR / reference number) from your UPI app — you need it below.';
+}
+
+/** Menu: push the current description / payment text / confirmation message into the live form. */
+function menuUpdateFormText() {
+  const form = form_();
+  form.setDescription(formDescription_());
+  form.getItems(FormApp.ItemType.SECTION_HEADER).forEach(function (it) {
+    if (/^Step 1/.test(it.getTitle())) it.asSectionHeaderItem().setHelpText(step1Help_());
+  });
+  SpreadsheetApp.getActiveSpreadsheet().toast('Form text updated.', 'Fight Club', 8);
+}
+
 function formDescription_() {
   return [
     'Weekly 8-player eFootball tournament — every Saturday, 4:00 PM IST.',
     '',
-    'ENTRY FEE: ₹' + CONFIG.ENTRY_FEE + ' per player, paid by UPI (QR code below). Payments go to organiser ' + CONFIG.PAYEE_SHOWN_AS + ' (' + CONFIG.UPI_ID + ').',
-    'Your entry counts ONLY after your payment is verified by an organiser. You will then receive a confirmation email with your lobby, match time and the tournament structure. No payment = no entry.',
+    'ENTRY FEE: ₹' + CONFIG.ENTRY_FEE + ' per player, paid by UPI (QR code below) to ' + CONFIG.PAYEE_LABEL + ' (' + CONFIG.UPI_ID + ').',
+    'Your entry counts ONLY after your payment is verified by the admin. You will then receive a confirmation email with your lobby, match time and the tournament structure. No payment = no entry.',
     '',
     'FORMAT: 8 players, two lobbies of four (places given in order of verified payment). Two matches per lobby at the same time → lobby final → grand final between the lobby winners.',
     '',
     'TIMINGS (IST): check-in opens 3:40 PM · final cut-off 3:55 PM · matches 4:00–5:40 PM.',
     '',
-    'CASH PRIZES: winner and runner-up, paid by UPI immediately after the grand final. The winner always gets more than the runner-up; exact amounts are revealed on the livestream.',
+    'CASH PRIZES: the WINNER gets a GRAND CASH PRIZE and the RUNNER-UP gets a COMPENSATORY CASH PRIZE, both paid by UPI immediately after the grand final. Exact amounts are revealed on the livestream.',
     '',
     'REFUNDS: the entry fee is NON-REFUNDABLE once registered. It is refunded only if the tournament is cancelled or something goes wrong on the organisers\' side (and if you paid after all places were filled).',
     '',
