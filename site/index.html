@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;700&display=swap">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -33,26 +34,48 @@
   <main>
     <div class="hero stripes">
       <div class="wrap">
-        <span class="kicker">Every Saturday · 4:00 PM IST</span>
-        <h1>8 players.<br>2 lobbies.<br><span class="hl">1 champion.</span></h1>
-        <p class="lead">A weekly online eFootball tournament with a fast lobby format, livestreamed matches and cash prizes paid by UPI right after the grand final.</p>
-
-        <div class="scoreboard">
-          <div><div class="v">₹50</div><div class="k">Entry fee</div></div>
-          <div><div class="v">8</div><div class="k">Players</div></div>
-          <div><div class="v">3250</div><div class="k">Max team strength</div></div>
-          <div><div class="v">1:40</div><div class="k">Hours total</div></div>
+        <div class="hero-crest" aria-hidden="true">
+          <div class="crest-rays"></div>
+          <div class="crest-glow"></div>
+          <img class="crest-img" src="assets/crest.svg" alt="" width="240" height="290">
         </div>
+        <div class="hero-copy">
+          <span class="kicker">Every Saturday · 4:00 PM IST</span>
+          <h1 class="hero-title" aria-label="Welcome to Fight Club.">
+            <span class="line"><span class="word">Welcome</span> <span class="word">to</span></span>
+            <span class="line hl"><span class="word">Fight</span> <span class="word">Club.</span></span>
+          </h1>
+          <p class="rules-ticker" aria-live="off">
+            <span class="rule-no">Rule #1</span>
+            <span class="rule-text">Check in by 3:55. No exceptions.</span>
+          </p>
+          <p class="lead">A weekly online eFootball tournament with a fast lobby format, livestreamed matches and cash prizes paid by UPI right after the grand final.</p>
 
-        <div class="cta-row">
-          <a class="btn btn-primary" data-register href="#">Registration opening soon</a>
-          <a class="btn btn-ghost" href="rules.html">Read the rules</a>
+          <div class="scoreboard">
+            <div><div class="v" data-count="50" data-prefix="₹">₹50</div><div class="k">Entry fee</div></div>
+            <div><div class="v" data-count="8">8</div><div class="k">Players</div></div>
+            <div><div class="v" data-count="3250">3250</div><div class="k">Max team strength</div></div>
+            <div><div class="v" data-count="100" data-format="h:mm">1:40</div><div class="k">Hours total</div></div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" data-register href="#">Registration opening soon</a>
+            <a class="btn btn-ghost" href="rules.html">Read the rules</a>
+          </div>
+          <p class="countdown" id="countdown" aria-live="polite"></p>
         </div>
-        <p class="countdown" id="countdown" aria-live="polite"></p>
+      </div>
+      <div class="hero-ball" aria-hidden="true"></div>
+    </div>
+
+    <div class="led-board" aria-hidden="true">
+      <div class="led-track">
+        <span>Welcome to Fight Club</span><span>Every Saturday · 4:00 PM IST</span><span>₹50 entry</span><span>8 players · 2 lobbies · 1 champion</span><span>Grand cash prize for the winner</span><span>Max team strength 3250</span><span>No 0 GP tricks</span><span>Check in by 3:55</span>
+        <span>Welcome to Fight Club</span><span>Every Saturday · 4:00 PM IST</span><span>₹50 entry</span><span>8 players · 2 lobbies · 1 champion</span><span>Grand cash prize for the winner</span><span>Max team strength 3250</span><span>No 0 GP tricks</span><span>Check in by 3:55</span>
       </div>
     </div>
 
-    <section id="how-to-enter">
+    <section id="how-to-enter" data-reveal>
       <div class="wrap">
         <h2>How to enter</h2>
         <p class="section-intro">Your place is confirmed only after your ₹50 UPI payment is verified. No payment, no entry.</p>
@@ -76,7 +99,7 @@
       </div>
     </section>
 
-    <section id="format" class="alt">
+    <section id="format" class="alt" data-reveal>
       <div class="wrap">
         <h2>The format</h2>
         <p class="section-intro">Players are placed into two lobbies of four in the order their payments are verified: the first four in Lobby 1, the next four in Lobby 2. Each lobby plays two matches at the same time, the winners meet in the lobby final, and the two lobby winners play the grand final.</p>
@@ -85,42 +108,42 @@
           <div class="bracket" aria-label="Tournament bracket">
             <div class="col">
               <div class="col-title">Lobby matches</div>
-              <div class="match"><div class="label">Lobby 1 · Match A</div><div class="players">Player 1 vs Player 2</div></div>
+              <div class="match path" style="--d:0"><div class="label">Lobby 1 · Match A</div><div class="players">Player 1 vs Player 2</div></div>
               <div class="match"><div class="label">Lobby 1 · Match B</div><div class="players">Player 3 vs Player 4</div></div>
               <div class="match"><div class="label">Lobby 2 · Match A</div><div class="players">Player 5 vs Player 6</div></div>
               <div class="match"><div class="label">Lobby 2 · Match B</div><div class="players">Player 7 vs Player 8</div></div>
             </div>
             <div class="col">
               <div class="col-title">Lobby finals</div>
-              <div class="match final"><div class="label">Lobby 1 final</div><div class="players">Winner 1A vs Winner 1B</div></div>
+              <div class="match final path" style="--d:1"><div class="label">Lobby 1 final</div><div class="players">Winner 1A vs Winner 1B</div></div>
               <div class="match final"><div class="label">Lobby 2 final</div><div class="players">Winner 2A vs Winner 2B</div></div>
             </div>
             <div class="col">
               <div class="col-title">Grand final</div>
-              <div class="match grand"><div class="label">Champion decided</div><div class="players">Lobby 1 vs Lobby 2 winner</div></div>
+              <div class="match grand path" style="--d:2"><div class="label">Champion decided</div><div class="players">Lobby 1 vs Lobby 2 winner</div></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="schedule">
+    <section id="schedule" data-reveal>
       <div class="wrap">
         <h2>Matchday schedule</h2>
         <p class="section-intro">All times are Indian Standard Time. Every player checks in before the cut-off, including Lobby 2 players.</p>
         <div class="fixtures">
-          <div class="fixture"><div class="t">3:40 PM</div><div class="e">Check-in opens</div></div>
-          <div class="fixture cutoff"><div class="t">3:55 PM</div><div class="e">Final cut-off<small>Not checked in = forfeit. No refund.</small></div></div>
-          <div class="fixture"><div class="t">4:00 – 4:20</div><div class="e">Lobby 1 matches<small>Two matches at once</small></div></div>
-          <div class="fixture"><div class="t">4:20 – 4:40</div><div class="e">Lobby 1 final</div></div>
-          <div class="fixture"><div class="t">4:40 – 5:00</div><div class="e">Lobby 2 matches<small>Two matches at once</small></div></div>
-          <div class="fixture"><div class="t">5:00 – 5:20</div><div class="e">Lobby 2 final</div></div>
-          <div class="fixture"><div class="t">5:20 – 5:40</div><div class="e">Grand final</div></div>
+          <div class="fixture" data-start="940" data-end="955"><div class="t">3:40 PM</div><div class="e">Check-in opens</div></div>
+          <div class="fixture cutoff" data-start="955" data-end="960"><div class="t">3:55 PM</div><div class="e">Final cut-off<small>Not checked in = forfeit. No refund.</small></div></div>
+          <div class="fixture" data-start="960" data-end="980"><div class="t">4:00 – 4:20</div><div class="e">Lobby 1 matches<small>Two matches at once</small></div></div>
+          <div class="fixture" data-start="980" data-end="1000"><div class="t">4:20 – 4:40</div><div class="e">Lobby 1 final</div></div>
+          <div class="fixture" data-start="1000" data-end="1020"><div class="t">4:40 – 5:00</div><div class="e">Lobby 2 matches<small>Two matches at once</small></div></div>
+          <div class="fixture" data-start="1020" data-end="1040"><div class="t">5:00 – 5:20</div><div class="e">Lobby 2 final</div></div>
+          <div class="fixture" data-start="1040" data-end="1060"><div class="t">5:20 – 5:40</div><div class="e">Grand final</div></div>
         </div>
       </div>
     </section>
 
-    <section id="prizes" class="alt">
+    <section id="prizes" class="alt" data-reveal>
       <div class="wrap">
         <h2>Prizes &amp; fair play</h2>
         <div class="grid-2">
@@ -152,10 +175,9 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo.svg" alt="" width="44" height="53">
+          <img class="footer-crest" src="assets/crest.svg" alt="Fight Club crest" width="240" height="290">
           <div>
             <strong>Fight Club</strong><br>
-            Rishra, Hooghly, West Bengal, India<br>
             <a href="mailto:fc.Fight.Club.eFootball@gmail.com">fc.Fight.Club.eFootball@gmail.com</a>
           </div>
         </div>
